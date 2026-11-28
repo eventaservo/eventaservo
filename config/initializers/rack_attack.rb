@@ -195,6 +195,20 @@ class Rack::Attack
     end
   end
 
+  throttle("limit API v3 event writes per token", limit: 30, period: 60) do |req|
+    if req.path.start_with?("/api/v3/events") && %w[POST PATCH PUT DELETE].include?(req.request_method)
+      token = req.get_header("HTTP_AUTHORIZATION")&.match(/\ABearer\s+(\S+)\z/i)&.[](1)
+      token.present? ? "token:#{Digest::SHA256.hexdigest(token)}" : "ip:#{req.ip}"
+    end
+  end
+
+  throttle("limit API v3 reads per token", limit: 120, period: 60) do |req|
+    if req.path.start_with?("/api/v3/") && req.get?
+      token = req.get_header("HTTP_AUTHORIZATION")&.match(/\ABearer\s+(\S+)\z/i)&.[](1)
+      token.present? ? "token:#{Digest::SHA256.hexdigest(token)}" : "ip:#{req.ip}"
+    end
+  end
+
   # ============================================
   # Login throttling
   # ============================================

@@ -21,4 +21,18 @@ namespace :api do
     # Catch-all for invalid API v2 endpoints
     match "*path", to: "api#not_found", via: :all
   end
+
+  namespace :v3, defaults: {format: :json} do
+    resources :events, param: :uuid, only: %i[index show create update destroy] do
+      member do
+        post :cancel
+        post :uncancel
+      end
+    end
+
+    resources :organizations, only: [:index]
+
+    # Catch-all for invalid API v3 endpoints
+    match "*path", to: "api#not_found", via: :all
+  end
 end

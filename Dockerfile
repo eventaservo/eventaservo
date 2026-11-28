@@ -95,7 +95,8 @@ ENV RAILS_MASTER_KEY=${RAILS_MASTER_KEY}
 
 RUN bundle exec rails assets:precompile
 
-RUN redocly build-docs openapi/v2.yaml -o public/docs/api/v2/index.html
+RUN redocly build-docs openapi/v2.yaml -o public/docs/api/v2/index.html \
+  && redocly build-docs openapi/v3.yaml -o public/docs/api/v3/index.html
 
 # Prune build artifacts not needed at runtime
 RUN rm -rf node_modules tmp/cache
