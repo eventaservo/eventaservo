@@ -4,10 +4,13 @@ module Api
   module V3
     # Base controller for API v3 endpoints.
     #
-    # Enforces Bearer-only JWT authentication, returns English JSON error
-    # payloads, configures PaperTrail auditing, and provides shared pagination
-    # and error rendering helpers.
-    class ApiController < ApplicationController
+    # Inherits from {ActionController::API} for stateless Bearer-only JWT
+    # authentication, returns English JSON error payloads, configures
+    # PaperTrail auditing, and provides shared pagination and error helpers.
+    class ApiController < ActionController::API
+      include ActionController::ImplicitRender
+      include Pagy::Method
+
       DEFAULT_PER_PAGE = 20
       MAX_PER_PAGE = 100
 
@@ -17,8 +20,6 @@ module Api
         token_expired: "Expired authentication token",
         account_inactive: "Account is disabled or unconfirmed"
       }.freeze
-
-      protect_from_forgery with: :null_session
 
       around_action :use_english_locale
       before_action :authenticate_api_user!
