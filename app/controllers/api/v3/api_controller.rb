@@ -21,6 +21,13 @@ module Api
         account_inactive: "Account is disabled or unconfirmed"
       }.freeze
 
+      ESPERANTO_VALIDATION_TRANSLATIONS = {
+        "ne povas okazi antaŭ la komenca dato" => "cannot be before the start date",
+        "retadreso aŭ retpoŝtadreso necesas" => "either site or email is required",
+        "aŭ loko ne povas esti tute majuskla" => "cannot be all uppercase",
+        "Dosier-formato ne valida" => "invalid file format"
+      }.freeze
+
       around_action :use_english_locale
       before_action :authenticate_api_user!
 
@@ -135,16 +142,31 @@ module Api
         render json: {error: "You are not authorized to perform this action"}, status: :forbidden
       end
 
-      # Renders a 422 Unprocessable Entity JSON error response.
+      # Renders a 422 Unprocessable Entity JSON error response with English details.
       #
       # @param details [Hash, String] validation error details
       #
       # @return [void]
       def render_validation_error(details)
         if details.is_a?(Hash)
-          render json: {error: "Validation failed", details:}, status: :unprocessable_entity
+          render json: {error: "Validation failed", details: translate_validation_details(details)}, status: :unprocessable_entity
         else
           render json: {error: details.to_s}, status: :unprocessable_entity
+        end
+      end
+
+      # Translates legacy hardcoded Esperanto model validation messages into English.
+      #
+      # @param details [Hash] validation error details keyed by attribute
+      #
+      # @return [Hash] normalized English validation details
+      def translate_validation_details(details)
+        details.each_with_object({}) do |(key, messages), translated|
+          target_key = (key.to_s == "Eventa") ? :base : key
+          translated[target_key] ||= []
+          Array(messages).each do |message|
+            translated[target_key] << ESPERANTO_VALIDATION_TRANSLATIONS.fetch(message.to_s, message.to_s)
+          end
         end
       end
     end

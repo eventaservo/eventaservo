@@ -2,6 +2,24 @@
 
 require "test_helper"
 
+# Chrome 158+ rejects `origin: "*"` in CDP `Storage.clearDataForOrigin` called by
+# Capybara 3.40's ChromeDriver#reset!. Clear storage on the active origin before
+# navigating to about:blank and fall back to clearing cookies when Chrome rejects
+# the wildcard origin.
+module CapybaraChromeWildcardOriginResetPatch
+  # @return [void]
+  def reset!
+    clear_storage if @browser
+    super
+  rescue Selenium::WebDriver::Error::InvalidArgumentError => e
+    raise unless e.message.include?("* is not a valid URL")
+
+    delete_all_cookies
+  end
+end
+
+Capybara::Selenium::Driver::ChromeDriver.prepend(CapybaraChromeWildcardOriginResetPatch)
+
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   Capybara.register_driver :remote_chrome do |app|
     chrome_options = Selenium::WebDriver::Chrome::Options.new
