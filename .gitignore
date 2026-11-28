@@ -80,6 +80,7 @@ bun.lock
 
 .antigravitycli/
 public/docs/api/v2/
+public/docs/api/v3/
 
 # Hermes (AI assistant)
 .hermes/

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EventaServo API Documentation</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        max-width: 720px;
+        margin: 4rem auto;
+        padding: 0 1.5rem;
+        line-height: 1.6;
+      }
+      h1 {
+        margin-bottom: 0.25rem;
+      }
+      p.lead {
+        margin-top: 0;
+        opacity: 0.8;
+      }
+      .cards {
+        display: grid;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+      .card {
+        display: block;
+        padding: 1.25rem 1.5rem;
+        border: 1px solid rgba(128, 128, 128, 0.35);
+        border-radius: 0.75rem;
+        text-decoration: none;
+        color: inherit;
+      }
+      .card:hover {
+        border-color: #2563eb;
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.35rem;
+      }
+      .card-title {
+        font-size: 1.15rem;
+        font-weight: 600;
+      }
+      .badge {
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.15rem 0.55rem;
+        border-radius: 999px;
+      }
+      .badge-current {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .badge-deprecated {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .card p {
+        margin: 0;
+        opacity: 0.85;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>EventaServo API Documentation</h1>
+    <p class="lead">Choose an API version to explore interactive reference documentation.</p>
+
+    <div class="cards">
+      <a class="card" href="/docs/api/v3/">
+        <div class="card-header">
+          <span class="card-title">API v3</span>
+          <span class="badge badge-current">Current</span>
+        </div>
+        <p>
+          English-only REST API with global event listing, composable filters, full event lifecycle management,
+          paginated organizations, and Bearer-only JWT authentication.
+        </p>
+      </a>
+
+      <a class="card" href="/docs/api/v2/">
+        <div class="card-header">
+          <span class="card-title">API v2</span>
+          <span class="badge badge-deprecated">Deprecated</span>
+        </div>
+        <p>
+          Legacy version containing Esperanto and English endpoints. Frozen for new features; migrate to API v3.
+        </p>
+      </a>
+    </div>
+  </body>
+</html>

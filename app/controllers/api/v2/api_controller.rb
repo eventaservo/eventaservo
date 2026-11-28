@@ -3,9 +3,13 @@
 module Api
   module V2
     class ApiController < ApplicationController
+      include Api::DeprecatedVersionTracking
+
       skip_before_action :verify_authenticity_token
 
+      before_action :set_deprecation_header
       before_action :validas_token
+      before_action :track_deprecated_api_usage
 
       # Handles requests to invalid API v2 endpoints.
       #
@@ -116,6 +120,11 @@ module Api
         end
 
         render json: {eraro: message}, status:
+      end
+
+      # @return [String]
+      def deprecated_api_version
+        "v2"
       end
     end
   end
