@@ -18,8 +18,9 @@ module Api
         account_inactive: "Account is disabled or unconfirmed"
       }.freeze
 
-      skip_before_action :verify_authenticity_token
+      protect_from_forgery with: :null_session
 
+      around_action :use_english_locale
       before_action :authenticate_api_user!
 
       # Handles requests to invalid API v3 endpoints.
@@ -34,42 +35,42 @@ module Api
 
       private
 
+      # Executes API v3 actions using the English locale so validation messages
+      # are returned consistently in English.
+      #
+      # @yield the controller action
+      # @return [void]
+      def use_english_locale(&action)
+        I18n.with_locale(:en, &action)
+      end
+
       # Authenticates the incoming API v3 request using a Bearer JWT token
       # from the +Authorization+ header only.
       #
       # @return [void]
       def authenticate_api_user!
         token = extract_bearer_token
-
-        if token.blank?
-          ahoy.track "API V3 Token Missing", kind: "api"
-          render_auth_error(:token_missing, status: :unauthorized) and return
-        end
+        return reject_auth(:token_missing, "API V3 Token Missing") if token.blank?
 
         decoded = decode_token(token)
-        if decoded.nil?
-          ahoy.track "API V3 Token Invalid", kind: "api"
-          render_auth_error(:token_invalid, status: :unauthorized) and return
-        end
-
-        @user = ::User.unscoped.find_by(id: decoded[0]["id"])
-
-        if @user.nil?
-          ahoy.track "API V3 Token Invalid", kind: "api"
-          render_auth_error(:token_invalid, status: :unauthorized) and return
-        end
-
-        if @user.jwt_token != token
-          ahoy.track "API V3 Token Expired", kind: "api"
-          render_auth_error(:token_expired, status: :unauthorized) and return
-        end
-
-        if @user.disabled? || !@user.confirmed?
-          ahoy.track "API V3 Account Inactive", kind: "api"
-          render_auth_error(:account_inactive, status: :forbidden) and return
-        end
+        @user = decoded && ::User.unscoped.find_by(id: decoded[0]["id"])
+        return reject_auth(:token_invalid, "API V3 Token Invalid") if @user.nil?
+        return reject_auth(:token_expired, "API V3 Token Expired") if @user.jwt_token != token
+        return reject_auth(:account_inactive, "API V3 Account Inactive", status: :forbidden) if @user.disabled? || !@user.confirmed?
 
         PaperTrail.request.whodunnit = @user.id.to_s
+      end
+
+      # Tracks an authentication failure in Ahoy and renders an English error JSON response.
+      #
+      # @param error_key [Symbol] authentication error key
+      # @param event_name [String] Ahoy event name
+      # @param status [Symbol] HTTP status symbol
+      #
+      # @return [void]
+      def reject_auth(error_key, event_name, status: :unauthorized)
+        ahoy.track event_name, kind: "api"
+        render_auth_error(error_key, status:)
       end
 
       # Extracts the JWT token strictly from the +Authorization: Bearer <token>+ header.

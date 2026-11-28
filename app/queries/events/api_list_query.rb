@@ -218,7 +218,9 @@ module Events
       end
     end
 
-    # Filters events by one or more comma-separated organization short names.
+    # Filters events by one or more comma-separated organization short names
+    # using a subquery so eager-loaded organizations on returned events remain
+    # complete.
     #
     # @param relation [ActiveRecord::Relation<Event>]
     #
@@ -230,7 +232,12 @@ module Events
       short_names = raw.split(",").map { |name| name.strip.downcase }.reject(&:blank?)
       return relation if short_names.empty?
 
-      relation.joins(:organizations).where("LOWER(organizations.short_name) IN (?)", short_names).distinct
+      event_ids = OrganizationEvent
+        .joins(:organization)
+        .where("LOWER(organizations.short_name) IN (?)", short_names)
+        .select(:event_id)
+
+      relation.where(id: event_ids)
     end
 
     # Filters events by organizer username (case-insensitive).

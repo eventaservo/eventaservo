@@ -138,17 +138,22 @@ class Events::ApiListQueryTest < ActiveSupport::TestCase
     assert_not_includes result.relation, events(:past_event_danio_older)
   end
 
-  test "filters by single or multiple comma-separated organizations case-insensitively without duplicates" do
+  test "filters by single or multiple comma-separated organizations case-insensitively without duplicates or trimming associations" do
     event = events(:valid_event).dup
     event.assign_attributes(title: "Organization Filter Event", code: "org001", uuid: SecureRandom.uuid)
     event.save!
     event.organizations << organizations(:ilei)
     event.organizations << organizations(:sat)
 
-    result = Events::ApiListQuery.new(user: @user, params: {organization: "ilei, SAT"}).call
+    multi_result = Events::ApiListQuery.new(user: @user, params: {organization: "ilei, SAT"}).call
+    assert multi_result.valid?
+    assert_equal [event.id], multi_result.relation.map(&:id)
 
-    assert result.valid?
-    assert_equal [event.id], result.relation.map(&:id)
+    single_result = Events::ApiListQuery.new(user: @user, params: {organization: "ilei"}).call
+    assert single_result.valid?
+    loaded_event = single_result.relation.find { |record| record.id == event.id }
+    assert_not_nil loaded_event
+    assert_equal %w[ILEI SAT], loaded_event.organizations.map(&:short_name).sort
   end
 
   test "filters by username case-insensitively" do
