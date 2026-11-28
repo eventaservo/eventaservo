@@ -24,6 +24,13 @@ module Api
       around_action :use_english_locale
       before_action :authenticate_api_user!
 
+      # Preserves ApplicationController's 503 JSON response when the database
+      # connection pool is exhausted.
+      rescue_from ActiveRecord::ConnectionTimeoutError do |exception|
+        Sentry.capture_exception(exception)
+        render json: {error: "Database connection timeout"}, status: :service_unavailable
+      end
+
       # Handles requests to invalid API v3 endpoints.
       #
       # @return [void] Renders JSON with :not_found status (404)

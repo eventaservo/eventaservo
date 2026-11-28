@@ -116,13 +116,33 @@ module Events
       from_raw = params[:date_from].to_s.strip
       to_raw = params[:date_to].to_s.strip
 
-      if month_raw.present? && (from_raw.present? || to_raw.present?)
-        errors[:month] << "cannot be combined with date_from or date_to"
-        return {from: nil, to: nil}
+      if month_raw.present?
+        return reject_conflicting_month(errors) if from_raw.present? || to_raw.present?
+
+        return parse_month(month_raw, errors)
       end
 
-      return parse_month(month_raw, errors) if month_raw.present?
+      parse_date_range(from_raw, to_raw, errors)
+    end
 
+    # Records a conflict error when +month+ is combined with +date_from+ or +date_to+.
+    #
+    # @param errors [Hash] mutable error collector
+    #
+    # @return [Hash{Symbol => nil}]
+    def reject_conflicting_month(errors)
+      errors[:month] << "cannot be combined with date_from or date_to"
+      {from: nil, to: nil}
+    end
+
+    # Parses +date_from+ and +date_to+ and verifies ordering.
+    #
+    # @param from_raw [String] raw start date string
+    # @param to_raw [String] raw end date string
+    # @param errors [Hash] mutable error collector
+    #
+    # @return [Hash{Symbol => Date, nil}]
+    def parse_date_range(from_raw, to_raw, errors)
       from_date = parse_date(:date_from, from_raw, errors)
       to_date = parse_date(:date_to, to_raw, errors)
 
