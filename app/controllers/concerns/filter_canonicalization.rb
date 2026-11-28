@@ -29,7 +29,10 @@ module FilterCanonicalization
     raise ActiveRecord::RecordNotFound if result.not_found?
     return if canonical_query?(result.query)
 
-    redirect_to canonical_filter_url(result.query), status: :moved_permanently
+    url = canonical_filter_url(result.query)
+    return unless safe_canonical_url?(url)
+
+    redirect_to url, status: :moved_permanently
   end
 
   # Requests that carry filters and are rendered as HTML.
@@ -55,5 +58,18 @@ module FilterCanonicalization
   # @return [String]
   def canonical_filter_url(query)
     query.present? ? "#{request.path}?#{query}" : request.path
+  end
+
+  # Ensures the redirect target is a valid same-host relative path so malformed
+  # crawler paths (e.g. unescaped brackets) do not trigger +OpenRedirectError+.
+  #
+  # @param url [String]
+  # @return [Boolean]
+  def safe_canonical_url?(url)
+    return false unless url.start_with?("/") && !url.start_with?("//")
+
+    URI.parse(url).host.nil?
+  rescue URI::Error, ArgumentError
+    false
   end
 end
