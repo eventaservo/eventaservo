@@ -1,5 +1,40 @@
 # Changelog
 
+## [3.1.4](https://github.com/eventaservo/eventaservo/compare/v3.1.3...v3.1.4) (2026-12-01)
+
+
+### Features
+
+* **api:** introduce API v3 with global event listing and v1/v2 deprecation tracking ([#1637](https://github.com/eventaservo/eventaservo/issues/1637)) ([66a8556](https://github.com/eventaservo/eventaservo/commit/66a8556050269a26eaafcd6bdc7298023d22f048))
+
+
+### Bug Fixes
+
+* **calendar:** guard okazantaj partial and non-calendar routes on native-calendar frame ([fc2c5dc](https://github.com/eventaservo/eventaservo/commit/fc2c5dcf25f8196b18c093a1aea18bdf470a39b7))
+* **calendar:** prevent Turbo prefetch from mutating view style cookie ([db08817](https://github.com/eventaservo/eventaservo/commit/db088173c8b5f5d7cc0f1086a221bf99452d6944))
+* **calendar:** prevent Turbo prefetch from mutating view style cookie ([00c98c5](https://github.com/eventaservo/eventaservo/commit/00c98c573f417d2e97f786e45ac745dff1ff1532))
+* **docker:** install librsvg2-bin for ImageMagick SVG rasterization ([c54fe7d](https://github.com/eventaservo/eventaservo/commit/c54fe7d4b5959df7a541dd5ccaa071896cfb9df5))
+* **docker:** install librsvg2-bin for SVG logo rasterization ([#1631](https://github.com/eventaservo/eventaservo/issues/1631)) ([c54fe7d](https://github.com/eventaservo/eventaservo/commit/c54fe7d4b5959df7a541dd5ccaa071896cfb9df5))
+* **events:** guard hw-combobox prepareToFilter against keyless keydown events ([7bb2895](https://github.com/eventaservo/eventaservo/commit/7bb28950e2817870c165f46138089904e86f4e85))
+* **events:** guard hw-combobox prepareToFilter against keyless keydown events ([675e8d0](https://github.com/eventaservo/eventaservo/commit/675e8d0ef1cbaa07eaa5e12c1502b01929ac71fe))
+* **js:** guard direct-upload listeners against missing progress elements ([#1625](https://github.com/eventaservo/eventaservo/issues/1625)) ([7bceea5](https://github.com/eventaservo/eventaservo/commit/7bceea50b26bd1cf8227570e193347fd999ba0e1))
+* **organizations:** support SVG organization logos ([#1630](https://github.com/eventaservo/eventaservo/issues/1630)) ([4a19fc9](https://github.com/eventaservo/eventaservo/commit/4a19fc9610e16845b10c9cedf087ed6481ee777b))
+* **seo:** skip canonical redirect for malformed paths ([#1635](https://github.com/eventaservo/eventaservo/issues/1635)) ([f63fba5](https://github.com/eventaservo/eventaservo/commit/f63fba53a920ce012d0e2c8808555d003f322cc9))
+
+
+### Code Refactoring
+
+* **admin:** extract search query objects for users, events, and reports ([#1628](https://github.com/eventaservo/eventaservo/issues/1628)) ([3c122fc](https://github.com/eventaservo/eventaservo/commit/3c122fc1324e629d7342340844015878a0289a5c)), closes [#1613](https://github.com/eventaservo/eventaservo/issues/1613)
+* **events:** extract Events::KronologioQuery from EventsController ([#1622](https://github.com/eventaservo/eventaservo/issues/1622)) ([0f08729](https://github.com/eventaservo/eventaservo/commit/0f087296ac3bd3284c843db7883a963ded9f6d46))
+
+
+### Miscellaneous Chores
+
+* **deps:** bump the actions group with 4 updates ([#1633](https://github.com/eventaservo/eventaservo/issues/1633)) ([3756a7c](https://github.com/eventaservo/eventaservo/commit/3756a7c2817458e52c819a636adfb9e995177461))
+* **deps:** bump the minor-and-patch-updates group across 1 directory with 12 updates ([#1638](https://github.com/eventaservo/eventaservo/issues/1638)) ([5e152b9](https://github.com/eventaservo/eventaservo/commit/5e152b9828ffc7e90fbdfdf3f797f45ad39434ad))
+* **deps:** bump the minor-and-patch-updates group with 2 updates ([#1632](https://github.com/eventaservo/eventaservo/issues/1632)) ([f91b491](https://github.com/eventaservo/eventaservo/commit/f91b491f4bc79f54156971699638d4697b533542))
+* remove New Relic integration and deployment workflow ([#1624](https://github.com/eventaservo/eventaservo/issues/1624)) ([c628c30](https://github.com/eventaservo/eventaservo/commit/c628c302182dd8f6ec09a5f590699907cc7a65ff))
+
 ## [3.1.3](https://github.com/eventaservo/eventaservo/compare/v3.1.2...v3.1.3) (2026-11-22)
 
 
