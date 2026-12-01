@@ -12,6 +12,11 @@ info:
     url: 'https://github.com/eventaservo/eventaservo/blob/main/LICENSE'
   summary: EventaServo API v2
   description: |
+    > **Deprecated:** API v2 is deprecated and frozen for new features.
+    > All responses include the `Deprecation: true` HTTP header (RFC 8594).
+    > Please migrate to **[API v3 (Current)](/docs/api/v3/)** for global event listing,
+    > composable filters, and Bearer-only authentication.
+
     EventaServo is a platform for organizing and publicizing Esperanto events worldwide.
     This API v2 provides programmatic access to events and organizations.
 servers:

@@ -128,7 +128,7 @@ end
 Call services with: `UserServices::Disable.call(user)` or `UserServices::Disable.new(user).call`
 
 ### Key Patterns
-- **Controllers**: Inherit from `ApplicationController` (includes Pagy, Internationalization, Sentry, PaperTrail)
+- **Controllers**: Inherit from `ApplicationController` (includes Pagy, Internationalization, Sentry, PaperTrail). Stateless API v3 controllers inherit from `ActionController::API` while explicitly preserving the 503 `ActiveRecord::ConnectionTimeoutError` handler.
 - **Presenters**: Used for complex view logic, located in `app/presenters/`
 - **ViewComponents**: Located in `app/components/` for reusable UI elements
 - **Jobs**: Solid Queue for background jobs, admin at `/jobs` for admin users

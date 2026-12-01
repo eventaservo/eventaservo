@@ -183,4 +183,10 @@ class Events::ByCountryController::ShowTest < ActionDispatch::IntegrationTest
       assert_match(/Evening Event Denmark/, response.body)
     end
   end
+
+  test "does not raise OpenRedirectError when canonicalizing a malformed crawler path" do
+    get "/atlantido/danio", params: {f: "1"}, env: {"PATH_INFO" => "/atlantido/&&(ft+=_.css(d,k+Ui[K],!0,N)),O"}
+
+    assert_redirected_to root_path
+  end
 end
