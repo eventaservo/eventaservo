@@ -21,7 +21,6 @@ import '@rails/actiontext'
 // Leaflet
 import L from 'leaflet'
 window.L = L
-import 'leaflet.markercluster'
 
 // Chartkick
 import "chartkick"
