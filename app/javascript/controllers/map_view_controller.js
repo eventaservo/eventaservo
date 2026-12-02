@@ -1,4 +1,5 @@
 import { Controller } from '@hotwired/stimulus'
+import { MarkerClusterGroup } from 'leaflet.markercluster'
 
 // Connects to data-controller="map-view"
 export default class extends Controller {
@@ -44,7 +45,7 @@ export default class extends Controller {
     }
 
     const bounds = []
-    const markers = L.markerClusterGroup({ maxClusterRadius: 20 })
+    const markers = new MarkerClusterGroup({ maxClusterRadius: 20 })
     for (const evento of this.eventsValue) {
       markers.addLayer(
         L.marker([evento.latitude, evento.longitude], {
