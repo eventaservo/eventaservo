@@ -201,4 +201,35 @@ class OrganizationsController::ShowTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_equal "image/png", response.media_type
   end
+
+  test "preloads event organizations across all tabs without N+1 queries" do
+    organization = organizations(:rotterdam_centre)
+    co_org = organizations(:sao_paulo_klubo)
+    co_org.update!(display_flag: false)
+    future_events = [events(:valid_event), events(:esperanto_meetup)]
+    past_events = [events(:past_event_danio_recent), events(:past_event_danio_older)]
+
+    (future_events + past_events).each do |event|
+      event.organizations = [organization, co_org]
+    end
+
+    past_events.each_with_index do |event, index|
+      event.reports.create!(
+        user: users(:user),
+        title: "Raporto #{index + 1}",
+        url: "https://example.org/report-#{index + 1}"
+      )
+    end
+
+    assert_no_queries_match(/"organization_events"\."event_id" = \$\d+/) do
+      get organization_url(short_name: organization.short_name)
+    end
+
+    assert_response :success
+    assert_includes response.body, events(:valid_event).title
+    assert_includes response.body, events(:past_event_danio_recent).title
+    assert_select "#future-panel .fi", count: 0
+    assert_select "#past-panel .fi", count: 0
+    assert_select "#reports-panel .fi", count: 0
+  end
 end
