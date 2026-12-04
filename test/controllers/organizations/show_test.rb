@@ -205,6 +205,7 @@ class OrganizationsController::ShowTest < ActionDispatch::IntegrationTest
   test "preloads event organizations across all tabs without N+1 queries" do
     organization = organizations(:rotterdam_centre)
     co_org = organizations(:sao_paulo_klubo)
+    co_org.update!(display_flag: false)
     future_events = [events(:valid_event), events(:esperanto_meetup)]
     past_events = [events(:past_event_danio_recent), events(:past_event_danio_older)]
 
@@ -227,5 +228,8 @@ class OrganizationsController::ShowTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_includes response.body, events(:valid_event).title
     assert_includes response.body, events(:past_event_danio_recent).title
+    assert_select "#future-panel .fi", count: 0
+    assert_select "#past-panel .fi", count: 0
+    assert_select "#reports-panel .fi", count: 0
   end
 end
