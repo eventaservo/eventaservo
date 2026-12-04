@@ -24,7 +24,7 @@ class OrganizationsController < ApplicationController
   #
   # @return [void]
   def show
-    eventoj = Event.includes([:country]).by_organization(params[:short_name])
+    eventoj = Event.includes(:country, :organizations).by_organization(params[:short_name])
 
     future_events_scope = eventoj.venontaj.order(date_start: :asc)
     @pagy_future, @future_events = pagy(future_events_scope, limit: 20, page_key: "venontaj_pagho")
@@ -32,7 +32,7 @@ class OrganizationsController < ApplicationController
     past_events_scope = eventoj.pasintaj.includes(:reports).order(date_start: :desc)
     @pagy, @past_events = pagy(past_events_scope, limit: 20, page_key: "page")
 
-    reports_scope = eventoj.pasintaj.with_reports.includes(:country, reports: :user).order(date_start: :desc)
+    reports_scope = eventoj.pasintaj.with_reports.includes(reports: :user).order(date_start: :desc)
     @pagy_reports, @events_with_reports = pagy(reports_scope, limit: 20, page_key: "raportoj_pagho")
 
     if params["iframe"].present?
