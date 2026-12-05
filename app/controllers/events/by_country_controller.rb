@@ -32,7 +32,7 @@ class Events::ByCountryController < ApplicationController
           @events = build_events_scope
           @future_events = Event.includes(:country).by_country_id(@country.id).venontaj(current_timezone)
           @cities = Events::CityCountsQuery.new(scope: @events.venontaj(current_timezone).by_country_id(@country.id)).call
-          @today_events = @events.today(current_timezone).includes(:country).by_country_id(@country.id)
+          @today_events = @events.today(current_timezone).includes(:country, :organizations).by_country_id(@country.id)
           @events = @events.not_today(current_timezone).includes(:country).by_country_id(@country.id)
 
           setup_card_pagination
@@ -60,7 +60,7 @@ class Events::ByCountryController < ApplicationController
       scope: Event.pasintaj.by_country_id(@country.id)
     ).call
     @pagy, @events = pagy(
-      @events.by_country_id(@country.id).includes(:country).order(date_start: :desc)
+      @events.by_country_id(@country.id).includes(:country, :organizations, :tags).order(date_start: :desc)
     )
   end
 end
