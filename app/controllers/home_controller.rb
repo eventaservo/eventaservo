@@ -6,46 +6,58 @@ class HomeController < ApplicationController
 
   before_action :set_default_view_mode, only: :index
 
+  # Displays the home page with upcoming events, continent counts, and ads.
+  #
+  # Only HTML responses are supported; requests negotiating other formats
+  # (e.g. JSON, ICS, plain text, SVG) receive +406 Not Acceptable+ before
+  # running queries or rendering partials.
+  #
+  # @return [void]
   def index
-    ahoy.track "Homepage"
+    respond_to do |format|
+      format.html do
+        ahoy.track "Homepage"
 
-    @events = build_events_scope
-    @future_events = Event.venontaj(current_timezone)
-    if params[:o].present?
-      @future_events = @future_events.joins(:organizations).where("organizations.short_name = ?", params[:o])
+        @events = build_events_scope
+        @future_events = Event.venontaj(current_timezone)
+        if params[:o].present?
+          @future_events = @future_events.joins(:organizations).where("organizations.short_name = ?", params[:o])
+        end
+
+        cache_key = ["continent_counts", params.permit(:o, :s, :t, :periodo).to_h, Event.maximum(:updated_at),
+          current_timezone, (current_timezone ? Time.current.in_time_zone(current_timezone).to_date : Date.current)]
+        @continents = Rails.cache.fetch(cache_key, expires_in: 1.hour) do
+          # Sidebar counts always show future events, regardless of the active periodo filter.
+          Events::ContinentCountsQuery.new(scope: @events.venontaj(current_timezone)).call
+        end
+
+        if calendar_view?
+          @events = @events.includes(:country, :organizations)
+          prepare_calendar_data
+        else
+          @today_events = @events.today(current_timezone).includes(:country, :organizations, :tags)
+          @events = @events.not_today(current_timezone).includes(:country, :organizations, :tags)
+        end
+
+        # Ads are random per visit; caching the rendered HTML keeps RANDOM(), the
+        # attachment eager load and the variant generation off the hot path.
+        ad_ids = Rails.cache.fetch("home_ad_ids_v1", expires_in: 1.minute) { Ad.active.pluck(:id).sample(4) }
+        @ads_html = Rails.cache.fetch(["home_ads_html_v1", ad_ids], expires_in: 1.minute) do
+          ads = Ad.with_attached_image.where(id: ad_ids).to_a.sort_by { |ad| ad_ids.index(ad.id) }
+          helpers.sanitize(
+            render_to_string(partial: "home/ads", locals: {ads: ads}, formats: [:html]),
+            tags: %w[div a img br],
+            attributes: %w[class href src width height alt loading]
+          )
+        end
+
+        unless cookies[:vidmaniero].in?(%w[kalendaro mapo]) || native_calendar_frame_request?
+          cookies[:vidmaniero] = {value: "kalendaro", expires: 2.weeks, secure: true}
+          redirect_to root_path(params.permit(:date))
+        end
+      end
+      format.all { head :not_acceptable }
     end
-
-    cache_key = ["continent_counts", params.permit(:o, :s, :t, :periodo).to_h, Event.maximum(:updated_at),
-      current_timezone, (current_timezone ? Time.current.in_time_zone(current_timezone).to_date : Date.current)]
-    @continents = Rails.cache.fetch(cache_key, expires_in: 1.hour) do
-      # Sidebar counts always show future events, regardless of the active periodo filter.
-      Events::ContinentCountsQuery.new(scope: @events.venontaj(current_timezone)).call
-    end
-
-    if calendar_view?
-      @events = @events.includes(:country, :organizations)
-      prepare_calendar_data
-    else
-      @today_events = @events.today(current_timezone).includes(:country, :organizations, :tags)
-      @events = @events.not_today(current_timezone).includes(:country, :organizations, :tags)
-    end
-
-    # Ads are random per visit; caching the rendered HTML keeps RANDOM(), the
-    # attachment eager load and the variant generation off the hot path.
-    ad_ids = Rails.cache.fetch("home_ad_ids_v1", expires_in: 1.minute) { Ad.active.pluck(:id).sample(4) }
-    @ads_html = Rails.cache.fetch(["home_ads_html_v1", ad_ids], expires_in: 1.minute) do
-      ads = Ad.with_attached_image.where(id: ad_ids).to_a.sort_by { |ad| ad_ids.index(ad.id) }
-      helpers.sanitize(
-        render_to_string(partial: "home/ads", locals: {ads: ads}),
-        tags: %w[div a img br],
-        attributes: %w[class href src width height alt loading]
-      )
-    end
-
-    return if cookies[:vidmaniero].in?(%w[kalendaro mapo]) || native_calendar_frame_request?
-
-    cookies[:vidmaniero] = {value: "kalendaro", expires: 2.weeks, secure: true}
-    redirect_to root_path(params.permit(:date))
   end
 
   def anoncoj
