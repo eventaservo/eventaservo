@@ -47,4 +47,54 @@ class Api::V2::ManagedEventsController::IndexTest < ActionDispatch::IntegrationT
     json = JSON.parse(response.body)
     assert_equal "Account is disabled or unconfirmed", json["error"]
   end
+
+  test "preloads embedded ActiveStorage blobs in rich text without N+1 queries" do
+    blobs = 2.times.map do |i|
+      ActiveStorage::Blob.create_and_upload!(
+        io: StringIO.new("managed-image-#{i}"),
+        filename: "managed_#{i}.png",
+        content_type: "image/png"
+      )
+    end
+
+    first_event = events(:valid_event)
+    second_event = first_event.dup
+    second_event.assign_attributes(
+      title: "Second Managed Event",
+      code: "mngv2",
+      uuid: SecureRandom.uuid
+    )
+    second_event.save!
+
+    [first_event, second_event].zip(blobs).each_with_index do |(event, blob), i|
+      event.update!(
+        enhavo: %(<p>Managed rich #{i}</p><action-text-attachment sgid="#{blob.attachable_sgid}"></action-text-attachment>)
+      )
+    end
+
+    blob_queries = []
+    subscriber = ActiveSupport::Notifications.subscribe("sql.active_record") do |*, payload|
+      next if payload[:name] == "SCHEMA"
+
+      blob_queries << payload[:sql] if payload[:sql].include?('"active_storage_blobs"')
+    end
+
+    begin
+      get "/api/v2/events", headers: @headers
+    ensure
+      ActiveSupport::Notifications.unsubscribe(subscriber)
+    end
+
+    assert_response :ok
+    assert_operator blob_queries.size, :<=, 1,
+      "Expected at most 1 active_storage_blobs query, got #{blob_queries.size}:\n#{blob_queries.join("\n")}"
+
+    json = JSON.parse(response.body)
+    [first_event, second_event].each_with_index do |event, i|
+      returned = json["events"].find { |item| item["uuid"] == event.uuid }
+      assert_not_nil returned
+      assert_includes returned["content"], "Managed rich #{i}"
+      assert_includes returned["content"], "managed_#{i}.png"
+    end
+  end
 end

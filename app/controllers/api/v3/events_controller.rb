@@ -33,6 +33,9 @@ module Api
 
         ahoy.track "API V3 List Events", kind: "api"
         @pagy, @events = pagy(result.relation, limit: per_page_limit)
+        ActionText::AttachablePreloader.with_preloaded(@events.filter_map(&:rich_text_enhavo)) do
+          render :index
+        end
       end
 
       # Returns a single non-deleted event by UUID.

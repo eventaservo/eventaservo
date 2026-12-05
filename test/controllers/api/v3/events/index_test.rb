@@ -133,4 +133,46 @@ class Api::V3::EventsController::IndexTest < ActionDispatch::IntegrationTest
     assert_not_nil returned_event
     assert_includes returned_event["content"], "Event details"
   end
+
+  test "preloads embedded ActiveStorage blobs in rich text without N+1 queries" do
+    blobs = 3.times.map do |i|
+      ActiveStorage::Blob.create_and_upload!(
+        io: StringIO.new("image-data-#{i}"),
+        filename: "poster_#{i}.png",
+        content_type: "image/png"
+      )
+    end
+
+    target_events = [events(:valid_event), events(:past_event_danio_recent), events(:past_event_danio_older)]
+    target_events.zip(blobs).each_with_index do |(event, blob), i|
+      event.update!(
+        enhavo: %(<p>Rich event #{i}</p><action-text-attachment sgid="#{blob.attachable_sgid}"></action-text-attachment>)
+      )
+    end
+
+    blob_queries = []
+    subscriber = ActiveSupport::Notifications.subscribe("sql.active_record") do |*, payload|
+      next if payload[:name] == "SCHEMA"
+
+      blob_queries << payload[:sql] if payload[:sql].include?('"active_storage_blobs"')
+    end
+
+    begin
+      get "/api/v3/events", headers: @headers
+    ensure
+      ActiveSupport::Notifications.unsubscribe(subscriber)
+    end
+
+    assert_response :ok
+    assert_operator blob_queries.size, :<=, 1,
+      "Expected at most 1 active_storage_blobs query, got #{blob_queries.size}:\n#{blob_queries.join("\n")}"
+
+    json = JSON.parse(response.body)
+    target_events.each_with_index do |event, i|
+      returned = json["events"].find { |item| item["uuid"] == event.uuid }
+      assert_not_nil returned
+      assert_includes returned["content"], "Rich event #{i}"
+      assert_includes returned["content"], "poster_#{i}.png"
+    end
+  end
 end
