@@ -115,4 +115,22 @@ class Api::V3::EventsController::IndexTest < ActionDispatch::IntegrationTest
     assert_response :forbidden
     assert_equal "Account is disabled or unconfirmed", JSON.parse(response.body)["error"]
   end
+
+  test "renders events whose rich text contains a blob remote image attachment" do
+    event = events(:valid_event)
+    event.update!(
+      enhavo: <<~HTML
+        <p>Event details</p>
+        <action-text-attachment url="blob:https://eventaservo.org/c70b824e-9268-430e-bb05-853b19b6294d" content-type="image/png"></action-text-attachment>
+      HTML
+    )
+
+    get "/api/v3/events", headers: @headers
+
+    assert_response :ok
+    json = JSON.parse(response.body)
+    returned_event = json["events"].find { |item| item["uuid"] == event.uuid }
+    assert_not_nil returned_event
+    assert_includes returned_event["content"], "Event details"
+  end
 end
