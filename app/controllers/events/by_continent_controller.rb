@@ -40,7 +40,7 @@ class Events::ByContinentController < ApplicationController
 
           @future_events = continent_events_base.venontaj(current_timezone)
           @countries = Events::CountryCountsQuery.new(scope: continent_events_base.venontaj(current_timezone)).call
-          @today_events = continent_events_base.today(current_timezone).includes(:country, :organizations)
+          @today_events = continent_events_base.today(current_timezone).includes(:country).preload(:organizations)
           @events = continent_events_base.not_today(current_timezone).includes(:country, :organizations)
 
           if cookies[:vidmaniero] == "kalendaro"
@@ -74,7 +74,7 @@ class Events::ByContinentController < ApplicationController
       scope: Event.pasintaj.by_continent(params[:continent])
     ).call
     @pagy, @events = pagy(
-      continent_events_base.includes(:country, :organizations, :tags).order(date_start: :desc)
+      continent_events_base.includes(:country).preload(:organizations, :tags).order(date_start: :desc)
     )
   end
 end
