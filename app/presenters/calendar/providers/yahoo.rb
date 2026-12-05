@@ -1,7 +1,12 @@
+# frozen_string_literal: true
+
 module Calendar
   module Providers
+    # Builds a Yahoo Calendar link for an event.
     class Yahoo < AddToCalendarPresenter
-      # @return [String] The URL to add the event to the calendar
+      # Builds the Yahoo Calendar URL for the event.
+      #
+      # @return [String] the URL to add the event to Yahoo Calendar
       def url
         base_url = "https://calendar.yahoo.com/"
         params = {
@@ -15,9 +20,7 @@ module Calendar
           in_loc: location
         }
 
-        uri = URI(base_url)
-        uri.query = URI.encode_www_form(params)
-        uri.to_s
+        build_url(base_url, params)
       end
     end
   end

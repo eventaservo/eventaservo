@@ -19,7 +19,7 @@ class EventPresenter
   #
   # @return [Hash{Symbol => String}] calendar links keyed by provider
   def add_to_calendar_links
-    {
+    @add_to_calendar_links ||= {
       ics: Calendar::AddToCalendarPresenter.new(event:, provider: :ics_file).url,
       google: Calendar::AddToCalendarPresenter.new(event:, provider: :google).url,
       apple: Calendar::AddToCalendarPresenter.new(event:, provider: :apple).url,

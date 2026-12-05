@@ -1,7 +1,12 @@
+# frozen_string_literal: true
+
 module Calendar
   module Providers
+    # Builds an Outlook.com Calendar link for an event.
     class Outlook < AddToCalendarPresenter
-      # @return [String] The URL to add the event to the calendar
+      # Builds the Outlook.com Calendar URL for the event.
+      #
+      # @return [String] the URL to add the event to Outlook Calendar
       def url
         base_url = "https://outlook.live.com/calendar/0/deeplink/compose"
         params = {
@@ -11,12 +16,10 @@ module Calendar
           startdt: event.date_start.utc.iso8601,
           enddt: event.date_end.utc.iso8601,
           body: details,
-          location: location
+          location:
         }
 
-        uri = URI(base_url)
-        uri.query = URI.encode_www_form(params)
-        uri.to_s
+        build_url(base_url, params)
       end
     end
   end

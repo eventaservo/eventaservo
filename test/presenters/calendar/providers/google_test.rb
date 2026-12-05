@@ -11,6 +11,32 @@ class Calendar::Providers::GoogleTest < ActiveSupport::TestCase
     assert_includes url, "https://www.google.com/calendar/render?action=TEMPLATE"
   end
 
+  test "encodes query parameters without invoking URI::Generic#query=" do
+    event = events(:valid_event)
+    event.title = "Esperanto ĉĝĥĵŝŭ & 100%"
+    event.description = "Priskribo kun ĉapelitaj literoj & simboloj + spacoj"
+
+    url = begin
+      URI::Generic.define_method(:__original_query_eq_for_test__, URI::Generic.instance_method(:query=))
+      URI::Generic.define_method(:query=) { |_value| raise Regexp::TimeoutError, "regexp match timeout" }
+      Calendar::Providers::Google.new(event: event, provider: @provider).url
+    ensure
+      if URI::Generic.method_defined?(:__original_query_eq_for_test__)
+        URI::Generic.define_method(:query=, URI::Generic.instance_method(:__original_query_eq_for_test__))
+        URI::Generic.remove_method(:__original_query_eq_for_test__)
+      end
+    end
+
+    parsed = URI.parse(url)
+    params = URI.decode_www_form(parsed.query).to_h
+
+    assert_equal "https", parsed.scheme
+    assert_equal "www.google.com", parsed.host
+    assert_equal "/calendar/render", parsed.path
+    assert_equal event.title, params["text"]
+    assert_includes params["details"], event.description
+  end
+
   # Timezone tests
   class TimezonesTest < ActiveSupport::TestCase
     def setup
