@@ -29,7 +29,7 @@ class Events::ByCityController < ApplicationController
 
     @events = build_events_scope
     @future_events = Event.in_cities(cities).venontaj(current_timezone)
-    @today_events = @events.today(current_timezone).includes(:country).in_cities(cities)
+    @today_events = @events.today(current_timezone).includes(:country).preload(:organizations).in_cities(cities)
     @events = @events.not_today(current_timezone).in_cities(cities)
 
     setup_card_pagination
@@ -112,7 +112,7 @@ class Events::ByCityController < ApplicationController
     @future_events = Event.none
     @today_events = Event.none
     @pagy, @events = pagy(
-      @events.by_city(params[:city_name]).includes(:country).order(date_start: :desc)
+      @events.by_city(params[:city_name]).includes(:country).preload(:organizations, :tags).order(date_start: :desc)
     )
   end
 end

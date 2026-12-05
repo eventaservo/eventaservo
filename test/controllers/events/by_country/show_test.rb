@@ -189,4 +189,72 @@ class Events::ByCountryController::ShowTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to root_path
   end
+
+  test "past events view preloads organizations and tags without N+1 queries" do
+    country = countries(:denmark)
+    events = 3.times.map do |index|
+      create(:event,
+        city: "Kopenhago",
+        country: country,
+        date_start: (10 + index).days.ago,
+        date_end: (9 + index).days.ago)
+    end
+    events.each { |event| event.organizations = [organizations(:rotterdam_centre), organizations(:sat)] }
+
+    assert_no_queries_match(/"organization_events"\."event_id" = \$\d+/) do
+      assert_no_queries_match(/"taggings"\."taggable_id" = \$\d+/) do
+        get events_by_country_url(continent: country.continent.normalized,
+          country_name: country.name.normalized,
+          pasintaj: 1),
+          headers: {"HTTP_COOKIE" => "vidmaniero=kartaro"}
+      end
+    end
+
+    assert_response :success
+    assert_includes response.body, ERB::Util.html_escape(events.first.title)
+  end
+
+  test "past events view filtered by organization still displays all linked organizations" do
+    country = countries(:denmark)
+    events = 2.times.map do |index|
+      create(:event,
+        city: "Kopenhago",
+        country: country,
+        date_start: (10 + index).days.ago,
+        date_end: (9 + index).days.ago)
+    end
+    events.each { |event| event.organizations = [organizations(:rotterdam_centre), organizations(:sat)] }
+
+    assert_no_queries_match(/"organization_events"\."event_id" = \$\d+/) do
+      get events_by_country_url(continent: country.continent.normalized,
+        country_name: country.name.normalized,
+        pasintaj: 1,
+        o: organizations(:rotterdam_centre).short_name),
+        headers: {"HTTP_COOKIE" => "vidmaniero=kartaro"}
+    end
+
+    assert_response :success
+    assert_includes response.body, "+1"
+  end
+
+  test "today events preload organizations without N+1 queries" do
+    country = countries(:denmark)
+    events = 3.times.map do |index|
+      create(:event,
+        city: "Kopenhago",
+        country: country,
+        date_start: Time.current.beginning_of_day + (index + 1).hours,
+        date_end: Time.current.beginning_of_day + (index + 2).hours)
+    end
+    events.each { |event| event.organizations = [organizations(:rotterdam_centre)] }
+
+    assert_no_queries_match(/"organization_events"\."event_id" = \$\d+/) do
+      get events_by_country_url(continent: country.continent.normalized,
+        country_name: country.name.normalized),
+        headers: {"HTTP_COOKIE" => "vidmaniero=kartaro"}
+    end
+
+    assert_response :success
+    assert_includes response.body, ERB::Util.html_escape(events.first.title)
+  end
 end
