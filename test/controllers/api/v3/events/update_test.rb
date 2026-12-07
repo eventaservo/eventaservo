@@ -22,6 +22,20 @@ class Api::V3::EventsController::UpdateTest < ActionDispatch::IntegrationTest
     assert_equal "Updated via API v3", @event.reload.title
   end
 
+  test "allows event owner to update country_code and tags with a flat JSON payload" do
+    patch "/api/v3/events/#{@event.uuid}",
+      params: {city: "Bordeaux", country_code: "fr", tags: ["Kurso"]},
+      as: :json,
+      headers: {"Authorization" => "Bearer #{@owner.jwt_token}"}
+
+    assert_response :ok
+    json = JSON.parse(response.body)
+    assert_equal "Bordeaux", json.dig("location", "city")
+    assert_equal "fr", json.dig("location", "country_code")
+    assert_includes json["tags"], "Kurso"
+    assert_equal countries(:france).id, @event.reload.country_id
+  end
+
   test "forbids unauthorized user from updating another user's event" do
     patch "/api/v3/events/#{@event.uuid}",
       params: {title: "Unauthorized Edit"},

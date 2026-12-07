@@ -11,6 +11,8 @@ module Api
       include ActionController::ImplicitRender
       include Pagy::Method
 
+      wrap_parameters false
+
       DEFAULT_PER_PAGE = 20
       MAX_PER_PAGE = 100
 
