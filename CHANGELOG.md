@@ -1,5 +1,26 @@
 # Changelog
 
+## [3.1.5](https://github.com/eventaservo/eventaservo/compare/v3.1.4...v3.1.5) (2026-12-08)
+
+
+### Bug Fixes
+
+* **action-text:** guard remote image attachables against non-remote URLs ([#1642](https://github.com/eventaservo/eventaservo/issues/1642)) ([100d6ab](https://github.com/eventaservo/eventaservo/commit/100d6ab3a704d2fec5c19c1c6da7bd1efa725d0d))
+* **api:** disable parameter wrapping in API v3 ([#1653](https://github.com/eventaservo/eventaservo/issues/1653)) ([a7fb319](https://github.com/eventaservo/eventaservo/commit/a7fb3190c8a1b06dede72bade35a93bc2e02bf10)), closes [#1652](https://github.com/eventaservo/eventaservo/issues/1652)
+* **calendar:** avoid URI#query= regexp timeout when building calendar links ([#1646](https://github.com/eventaservo/eventaservo/issues/1646)) ([6d02851](https://github.com/eventaservo/eventaservo/commit/6d02851f6f4f3c025c919cc4fcfd732332610781))
+* **home:** reject non-HTML formats on home index ([#1643](https://github.com/eventaservo/eventaservo/issues/1643)) ([82e72fd](https://github.com/eventaservo/eventaservo/commit/82e72fd8d6d11eea90253f338ceff2abaa9ec7de))
+
+
+### Performance Improvements
+
+* **action-text:** batch-preload embedded attachables on API event listings ([#1645](https://github.com/eventaservo/eventaservo/issues/1645)) ([c99d6a5](https://github.com/eventaservo/eventaservo/commit/c99d6a5636dad76d09e9b5718e5125efff8790ff))
+* **events:** preload organizations and tags on geographic browsing pages ([#1644](https://github.com/eventaservo/eventaservo/issues/1644)) ([0b1d605](https://github.com/eventaservo/eventaservo/commit/0b1d6057fc3bf35a40e2865aaf2d8d1bb58048e6))
+
+
+### Miscellaneous Chores
+
+* **deps:** update Ruby, JavaScript, and Docker dependencies ([#1639](https://github.com/eventaservo/eventaservo/issues/1639)) ([c6a2de6](https://github.com/eventaservo/eventaservo/commit/c6a2de691d293468c031463fb9ac4fc9dae7a22f))
+
 ## [3.1.4](https://github.com/eventaservo/eventaservo/compare/v3.1.3...v3.1.4) (2026-12-01)
 
 
