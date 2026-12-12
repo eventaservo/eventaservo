@@ -25,7 +25,7 @@ gem "bootsnap", require: false
 # Kalendaroj
 gem "icalendar", "~> 2.14"
 
-gem "mini_magick", "~> 5.1"
+gem "mini_magick", "~> 5.4"
 
 # Omniauth authentication
 gem "omniauth-facebook", "~> 11.0"
@@ -33,8 +33,8 @@ gem "omniauth-google-oauth2", "~> 1.2"
 gem "omniauth-rails_csrf_protection"
 
 gem "devise", "~> 5.0"
-gem "jwt", "~> 3.3"
-gem "pg", "~> 1.1", ">= 1.1.3"
+gem "jwt", "~> 3.4"
+gem "pg", "~> 1.7"
 gem "simple_token_authentication", github: "gonzalo-bulnes/simple_token_authentication", branch: "master"
 
 # Turbolinks makes navigating your web application faster. Read more: https://github.com/turbolinks/turbolinks
@@ -51,7 +51,7 @@ gem "letter_opener_web", "~> 3"
 gem "rack-attack", "~> 6.2"
 gem "rack-cors", "~> 3.0", require: "rack/cors"
 
-gem "aws-sdk-s3", "~> 1.245"
+gem "aws-sdk-s3", "~> 1.247"
 gem "browser", "~> 6"
 gem "chartkick", "~> 5.0"
 gem "diffy", "~> 3.4"
@@ -103,7 +103,7 @@ gem "ahoy_matey", "~> 5"
 gem "rollups", "~> 0.6.0"
 
 # For connecting to Google Drive
-gem "google-apis-drive_v3", "~> 0.89"
+gem "google-apis-drive_v3", "~> 0.91"
 
 # Maintenance Tasks
 gem "maintenance_tasks", "~> 2.16"
