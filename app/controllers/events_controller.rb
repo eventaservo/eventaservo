@@ -25,7 +25,11 @@ class EventsController < ApplicationController
     @partoprenontoj = @event.participants.includes(user: {picture_attachment: :blob})
 
     respond_to do |format|
-      format.html
+      format.html do
+        ActionText::AttachablePreloader.with_preloaded([@event.rich_text_enhavo]) do
+          render :show
+        end
+      end
       format.ics { kreas_webcal(@event) }
     end
   rescue ActionView::Template::Error => e
