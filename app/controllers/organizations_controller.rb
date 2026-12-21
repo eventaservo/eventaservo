@@ -5,19 +5,26 @@ class OrganizationsController < ApplicationController
   before_action :set_organization, only: %i[show edit update]
 
   # Listigas ĉiujn organizojn
+  #
+  # @return [void]
   def index
-    @organizoj = Organization.includes(:logo_attachment).order(:name)
+    @organizoj = Organization.includes(logo_attachment: :blob).order(:name)
 
     @organizoj = @organizoj.search(params[:serchi]) if params[:serchi].present?
 
     @pagy, @organizoj = pagy(@organizoj)
+    load_organization_counts
   end
 
+  # Searches organizations via an AJAX response.
+  #
+  # @return [void]
   def search
     respond_to :js
-    @organizoj = Organization.includes(:logo_attachment).order(:name)
+    @organizoj = Organization.includes(logo_attachment: :blob).order(:name)
     @organizoj = @organizoj.search(params[:serchi])
     @pagy, @organizoj = pagy(@organizoj)
+    load_organization_counts
   end
 
   # Shows organization details and associated events.
@@ -114,6 +121,21 @@ class OrganizationsController < ApplicationController
   end
 
   private
+
+  # Preloads member and event counts for the paginated organizations with two
+  # grouped queries instead of issuing one COUNT per organization while rendering.
+  #
+  # @return [void]
+  def load_organization_counts
+    organization_ids = @organizoj.map(&:id)
+
+    @member_counts = User.joins(:organization_users)
+      .where(organization_users: {organization_id: organization_ids})
+      .group("organization_users.organization_id").count
+    @event_counts = Event.joins(:organization_events)
+      .where(organization_events: {organization_id: organization_ids})
+      .group("organization_events.organization_id").count
+  end
 
   def set_organization
     @organizo = Organization.find_by(short_name: params[:short_name])
