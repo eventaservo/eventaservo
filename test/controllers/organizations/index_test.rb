@@ -55,8 +55,8 @@ class OrganizationsController::IndexTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "a[href=?]", organization_url(short_name: organization.short_name) do
-      assert_select "div.tw\\:col-span-2.tw\\:lg\\:col-span-1", text: "1"
-      assert_select "div.tw\\:col-span-2.tw\\:lg\\:col-span-1", text: "2"
+      counts = css_select("div.tw\\:col-span-2.tw\\:lg\\:col-span-1").map { |el| el.text.strip }
+      assert_equal ["1", "2"], counts
     end
   end
 end
