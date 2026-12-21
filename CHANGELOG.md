@@ -1,5 +1,35 @@
 # Changelog
 
+## [3.1.5](https://github.com/eventaservo/eventaservo/compare/v3.1.4...v3.1.5) (2026-12-21)
+
+
+### Bug Fixes
+
+* **action-text:** guard remote image attachables against non-remote URLs ([#1642](https://github.com/eventaservo/eventaservo/issues/1642)) ([100d6ab](https://github.com/eventaservo/eventaservo/commit/100d6ab3a704d2fec5c19c1c6da7bd1efa725d0d))
+* **api:** disable parameter wrapping in API v3 ([#1653](https://github.com/eventaservo/eventaservo/issues/1653)) ([a7fb319](https://github.com/eventaservo/eventaservo/commit/a7fb3190c8a1b06dede72bade35a93bc2e02bf10)), refs [#1652](https://github.com/eventaservo/eventaservo/issues/1652)
+* **calendar:** avoid URI#query= regexp timeout when building calendar links ([#1646](https://github.com/eventaservo/eventaservo/issues/1646)) ([6d02851](https://github.com/eventaservo/eventaservo/commit/6d02851f6f4f3c025c919cc4fcfd732332610781))
+* **home:** reject non-HTML formats on home index ([#1643](https://github.com/eventaservo/eventaservo/issues/1643)) ([82e72fd](https://github.com/eventaservo/eventaservo/commit/82e72fd8d6d11eea90253f338ceff2abaa9ec7de))
+
+
+### Performance Improvements
+
+* **action-text:** batch-preload embedded attachables on API event listings ([#1645](https://github.com/eventaservo/eventaservo/issues/1645)) ([c99d6a5](https://github.com/eventaservo/eventaservo/commit/c99d6a5636dad76d09e9b5718e5125efff8790ff))
+* batch organization counts on index page ([#1664](https://github.com/eventaservo/eventaservo/issues/1664)) ([15e401f](https://github.com/eventaservo/eventaservo/commit/15e401f6ee9d3b80349a6e86dcdede770fc525a2))
+* eager load organizations in organization show page ([#1659](https://github.com/eventaservo/eventaservo/issues/1659)) ([7412160](https://github.com/eventaservo/eventaservo/commit/74121602eb20fb6a20287a58ad3907493e84437b))
+* **events:** batch reminder job enqueues on event creation ([#1660](https://github.com/eventaservo/eventaservo/issues/1660)) ([5ed75f3](https://github.com/eventaservo/eventaservo/commit/5ed75f313cc826f315bfc5b1555f8165d4f1a9fb))
+* **events:** preload organizations and tags on geographic browsing pages ([#1644](https://github.com/eventaservo/eventaservo/issues/1644)) ([0b1d605](https://github.com/eventaservo/eventaservo/commit/0b1d6057fc3bf35a40e2865aaf2d8d1bb58048e6))
+* **events:** preload rich text blobs on event show page ([#1661](https://github.com/eventaservo/eventaservo/issues/1661)) ([1a103a6](https://github.com/eventaservo/eventaservo/commit/1a103a60786fc9776cbc9980afaf1d2989a6516c))
+* preload countries and organizations in event reports index ([#1663](https://github.com/eventaservo/eventaservo/issues/1663)) ([f878088](https://github.com/eventaservo/eventaservo/commit/f8780883311ff1b5d86574e177b3549d94ebbe15))
+* **video:** eager load associations in video index ([#1662](https://github.com/eventaservo/eventaservo/issues/1662)) ([0a6b890](https://github.com/eventaservo/eventaservo/commit/0a6b890209a71412a74cb207ced013bb80163b7a))
+
+
+### Miscellaneous Chores
+
+* **deps:** bump the actions group across 1 directory with 4 updates ([#1657](https://github.com/eventaservo/eventaservo/issues/1657)) ([2fda55e](https://github.com/eventaservo/eventaservo/commit/2fda55ed0ae4fea2ca94bf325711c6c3486681ef))
+* **deps:** bump the minor-and-patch-updates group across 1 directory with 15 updates ([#1658](https://github.com/eventaservo/eventaservo/issues/1658)) ([65ec6c6](https://github.com/eventaservo/eventaservo/commit/65ec6c6ecab8cded2269892dffca327531d1f79c))
+* **deps:** bump the minor-and-patch-updates group across 1 directory with 4 updates ([#1655](https://github.com/eventaservo/eventaservo/issues/1655)) ([ff6bbca](https://github.com/eventaservo/eventaservo/commit/ff6bbca9b035eedef15ac369d1c26b70b3110a08))
+* **deps:** update Ruby, JavaScript, and Docker dependencies ([#1639](https://github.com/eventaservo/eventaservo/issues/1639)) ([c6a2de6](https://github.com/eventaservo/eventaservo/commit/c6a2de691d293468c031463fb9ac4fc9dae7a22f))
+
 ## [3.1.4](https://github.com/eventaservo/eventaservo/compare/v3.1.3...v3.1.4) (2026-12-01)
 
 
