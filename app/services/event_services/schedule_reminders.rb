@@ -14,12 +14,15 @@ module EventServices
     def call
       delete_enqueued_jobs
 
-      job_ids = []
-      job_ids << create_reminder_job(2.hours, "2.hours")
-      job_ids << create_reminder_job(1.week, "1.week")
-      job_ids << create_reminder_job(1.month, "1.month")
+      jobs = [
+        build_reminder_job(2.hours, "2.hours"),
+        build_reminder_job(1.week, "1.week"),
+        build_reminder_job(1.month, "1.month")
+      ].compact
 
-      update_event_reminder_job_ids(job_ids.compact)
+      ActiveJob.perform_all_later(jobs) if jobs.any?
+
+      update_event_reminder_job_ids(jobs.map(&:job_id))
     rescue => e
       Sentry.capture_exception(e)
     end
@@ -59,21 +62,19 @@ module EventServices
     end
 
     #
-    # Creates a new ActiveJob job to send a reminder to the event's participants
+    # Builds a new ActiveJob job to send a reminder to the event's participants.
     #
-    # @param [Integer] reminder_date Time in seconds before the event starts
-    # @param [String] reminder_date_string String representation of the reminder date
+    # @param reminder_date [ActiveSupport::Duration] Time before the event starts
+    # @param reminder_date_string [String] String representation of the reminder date
     #
-    # @return [String | nil] Sidekiq's UUID for the enqueued job (nil if the job was not enqueued)
+    # @return [SciigasUzantojnAntauEventoJob | nil] the configured job (nil when the reminder date has passed)
     #
-    def create_reminder_job(reminder_date, reminder_date_string)
+    def build_reminder_job(reminder_date, reminder_date_string)
       return unless @event.date_start > (DateTime.now + reminder_date)
 
-      job = SciigasUzantojnAntauEventoJob
+      SciigasUzantojnAntauEventoJob
+        .new(@event.id, reminder_date_string)
         .set(wait_until: @event.date_start - reminder_date)
-        .perform_later(@event.id, reminder_date_string)
-
-      job.job_id
     end
   end
 end

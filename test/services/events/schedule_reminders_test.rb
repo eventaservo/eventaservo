@@ -2,7 +2,7 @@
 
 require "test_helper"
 
-class EventServices::ScheduleRemindersTest < ActiveSupport::TestCase
+class Events::ScheduleRemindersTest < ActiveSupport::TestCase
   setup do
     @event = create(:event,
       date_start: (Time.zone.now + 45.days),
@@ -31,5 +31,22 @@ class EventServices::ScheduleRemindersTest < ActiveSupport::TestCase
     @event.event_reminder_job_ids.each do |job_id|
       assert_match uuid_regex, job_id
     end
+  end
+
+  test "enqueues all reminder jobs in a single batch" do
+    batches = []
+    adapter = Object.new
+    adapter.define_singleton_method(:enqueue_all) do |jobs|
+      batches << jobs.dup
+      jobs.count
+    end
+
+    SciigasUzantojnAntauEventoJob.stub :queue_adapter, adapter do
+      EventServices::ScheduleReminders.new(@event).call
+    end
+
+    assert_equal 1, batches.size, "expected a single batch enqueue"
+    assert_equal 3, batches.first.size
+    assert_kind_of SciigasUzantojnAntauEventoJob, batches.first.first
   end
 end
