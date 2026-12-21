@@ -2,6 +2,7 @@
 
 require "test_helper"
 
+# Tests embedded attachment preloading and ICS responses for event pages.
 class EventsController::ShowTest < ActionDispatch::IntegrationTest
   test "preloads embedded ActiveStorage blobs in rich text without N+1 queries" do
     event = events(:valid_event)
