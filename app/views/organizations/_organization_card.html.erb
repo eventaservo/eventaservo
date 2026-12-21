@@ -6,9 +6,9 @@
     <%= organizo.name %>
   </div>
   <div class="tw:col-span-2 tw:lg:col-span-1 tw:text-center">
-    <%= organizo.eventoj.count %>
+    <%= @event_counts.fetch(organizo.id, 0) %>
   </div>
   <div class="tw:col-span-2 tw:lg:col-span-1 tw:text-center">
-    <%= organizo.uzantoj.count %>
+    <%= @member_counts.fetch(organizo.id, 0) %>
   </div>
 <% end %>
