@@ -2,7 +2,7 @@
 
 require "test_helper"
 
-class EventServices::ScheduleRemindersTest < ActiveSupport::TestCase
+class Events::ScheduleRemindersTest < ActiveSupport::TestCase
   setup do
     @event = create(:event,
       date_start: (Time.zone.now + 45.days),
