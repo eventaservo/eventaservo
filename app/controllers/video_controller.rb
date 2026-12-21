@@ -3,9 +3,18 @@
 class VideoController < ApplicationController
   before_action :authenticate_user!, only: %i[new create destroy]
 
+  # Lists recorded presentations with their thumbnails, events and organizations.
+  #
+  # Attachments and their blobs are preloaded alongside the event and its
+  # organizations so rendering the list does not issue one query per video.
+  #
+  # @return [void]
   def index
     ahoy.track "Visit Registritaj prezentoj page"
-    @videoj = ::Video.joins(:evento).order("events.date_start DESC")
+    @videoj = ::Video
+      .joins(:evento)
+      .includes(bildo_attachment: :blob, evento: :organizations)
+      .order("events.date_start DESC")
     @pagy, @videoj = pagy(@videoj, limit: 6)
   end
 
