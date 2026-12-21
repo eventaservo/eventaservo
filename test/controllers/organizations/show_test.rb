@@ -16,6 +16,31 @@ class OrganizationsController::ShowTest < ActionDispatch::IntegrationTest
     assert_select "a[href='tel:+55 11 99999-9999']", text: "+55 11 99999-9999"
   end
 
+  test "eager loads organizations for event lists" do
+    organization = create(:organization)
+    3.times do |i|
+      event = create(:event, date_start: (i + 1).days.from_now, date_end: (i + 2).days.from_now)
+      organization.events << event
+    end
+
+    organization_queries = []
+    subscriber = ActiveSupport::Notifications.subscribe("sql.active_record") do |*, payload|
+      next if payload[:name] == "SCHEMA"
+
+      organization_queries << payload[:sql] if payload[:sql].start_with?('SELECT "organizations".* FROM "organizations" INNER JOIN "organization_events"')
+    end
+
+    begin
+      get organization_url(short_name: organization.short_name)
+    ensure
+      ActiveSupport::Notifications.unsubscribe(subscriber)
+    end
+
+    assert_response :success
+    assert_operator organization_queries.size, :<=, 1,
+      "Expected at most 1 organization lookup query, got #{organization_queries.size}:\n#{organization_queries.join("\n")}"
+  end
+
   test "should render event tabs with future events, past events, and reports" do
     organization = create(:organization)
     future_event = create(:event, date_start: 5.days.from_now, date_end: 6.days.from_now, title: "Future Event Title")
