@@ -24,7 +24,7 @@ class OrganizationsController < ApplicationController
   #
   # @return [void]
   def show
-    eventoj = Event.includes(:country, :organizations).by_organization(params[:short_name])
+    eventoj = Event.includes(:country).preload(:organizations).by_organization(params[:short_name])
 
     future_events_scope = eventoj.venontaj.order(date_start: :asc)
     @pagy_future, @future_events = pagy(future_events_scope, limit: 20, page_key: "venontaj_pagho")

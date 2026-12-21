@@ -41,6 +41,23 @@ class OrganizationsController::ShowTest < ActionDispatch::IntegrationTest
       "Expected at most 1 organization lookup query, got #{organization_queries.size}:\n#{organization_queries.join("\n")}"
   end
 
+  test "shared event hides flag when another organization has display_flag disabled" do
+    organization = create(:organization)
+    other_organization = create(:organization, display_flag: false)
+    event = create(:event, date_start: 5.days.from_now, date_end: 6.days.from_now, title: "Shared Event Title")
+    organization.events << event
+    other_organization.events << event
+
+    get organization_url(short_name: organization.short_name)
+
+    assert_response :success
+    assert_select "#future-panel" do
+      assert_select "a[data-turbo-frame='_top']", text: /Shared Event Title/ do
+        assert_select "span.fi", count: 0
+      end
+    end
+  end
+
   test "should render event tabs with future events, past events, and reports" do
     organization = create(:organization)
     future_event = create(:event, date_start: 5.days.from_now, date_end: 6.days.from_now, title: "Future Event Title")
