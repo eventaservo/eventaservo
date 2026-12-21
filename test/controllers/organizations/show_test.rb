@@ -17,7 +17,7 @@ class OrganizationsController::ShowTest < ActionDispatch::IntegrationTest
   end
 
   test "eager loads organizations for event lists" do
-    organization = create(:organization)
+    organization = organizations(:rotterdam_centre)
     3.times do |i|
       event = create(:event, date_start: (i + 1).days.from_now, date_end: (i + 2).days.from_now)
       organization.events << event
@@ -42,7 +42,7 @@ class OrganizationsController::ShowTest < ActionDispatch::IntegrationTest
   end
 
   test "shared event hides flag when another organization has display_flag disabled" do
-    organization = create(:organization)
+    organization = organizations(:rotterdam_centre)
     other_organization = create(:organization, display_flag: false)
     event = create(:event, date_start: 5.days.from_now, date_end: 6.days.from_now, title: "Shared Event Title")
     organization.events << event
