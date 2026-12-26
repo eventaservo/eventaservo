@@ -12,7 +12,7 @@ gem "benchmark"
 gem "rails", "~> 8.1.4"
 # Use Puma as the app server
 gem "puma", "~> 8"
-gem "thruster", "~> 0.1.29"
+gem "thruster", "~> 0.1.30"
 gem "propshaft"
 
 # Use Uglifier as compressor for JavaScript assets
@@ -33,7 +33,7 @@ gem "omniauth-google-oauth2", "~> 1.2"
 gem "omniauth-rails_csrf_protection"
 
 gem "devise", "~> 5.0"
-gem "jwt", "~> 3.4"
+gem "jwt", "~> 3.5"
 gem "pg", "~> 1.7"
 gem "simple_token_authentication", github: "gonzalo-bulnes/simple_token_authentication", branch: "master"
 
@@ -51,9 +51,9 @@ gem "letter_opener_web", "~> 3"
 gem "rack-attack", "~> 6.2"
 gem "rack-cors", "~> 3.0", require: "rack/cors"
 
-gem "aws-sdk-s3", "~> 1.248"
+gem "aws-sdk-s3", "~> 1.250"
 gem "browser", "~> 6"
-gem "chartkick", "~> 5.0"
+gem "chartkick", "~> 5.3"
 gem "diffy", "~> 3.4"
 gem "geocoder", "~> 1.6"
 gem "maxminddb", "~> 0.1"
