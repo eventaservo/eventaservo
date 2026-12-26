@@ -508,10 +508,10 @@ detect-libc@^2.0.3:
   resolved "https://registry.yarnpkg.com/detect-libc/-/detect-libc-2.1.2.tgz#689c5dcdc1900ef5583a4cb9f6d7b473742074ad"
   integrity sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==
 
-dompurify@^3.2.5, dompurify@^3.5.1:
-  version "3.5.1"
-  resolved "https://registry.yarnpkg.com/dompurify/-/dompurify-3.5.1.tgz#554f0ec067e61a0952c4d922e4a89b0809331558"
-  integrity sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==
+dompurify@^3.2.5, dompurify@^3.5.2:
+  version "3.5.2"
+  resolved "https://registry.yarnpkg.com/dompurify/-/dompurify-3.5.2.tgz#073edeb7f76f6d6ad5a3a0c55acfb11efe5cf27e"
+  integrity sha512-RvrJuC66vrhoj+qX7KJCM8b4831WYkav0NakRZhnAT283CIBYTfl87wAkqO6r9OPKJDoaNcMexNQRIDW94azOg==
   optionalDependencies:
     "@types/trusted-types" "^2.0.7"
 
@@ -555,10 +555,10 @@ esbuild@^0.28.2:
     "@esbuild/win32-ia32" "0.28.2"
     "@esbuild/win32-x64" "0.28.2"
 
-flag-icons@^7.7.0:
-  version "7.7.0"
-  resolved "https://registry.yarnpkg.com/flag-icons/-/flag-icons-7.7.0.tgz#bfd957e011a442ff248b0775936fc2f5e24bd42d"
-  integrity sha512-0BoOsI3WiUpvduQlqWa+ugDloBd8TBY6EfirVHNmr+9sgw9qkw/M9kbqZrS+x0IUd8MVSBS1tnz6fh5Bhu/27g==
+flag-icons@^7.9.0:
+  version "7.9.0"
+  resolved "https://registry.yarnpkg.com/flag-icons/-/flag-icons-7.9.0.tgz#adacc1c6bb170c230ef927e2fbd14db5a8b4e8b9"
+  integrity sha512-xI+DWCqwN7gDPcy9at1KzCOge0u3hIXKLEGmS81HYX62Vt5UCnIcp79OEWR+Y82ph8qdxags+llZfJPoEOuwRg==
 
 fsevents@^2.3.3:
   version "2.3.3"
@@ -741,10 +741,10 @@ sass@^1.109.0:
   optionalDependencies:
     "@parcel/watcher" "^2.4.1"
 
-slim-select@^4.7.0:
-  version "4.7.0"
-  resolved "https://registry.yarnpkg.com/slim-select/-/slim-select-4.7.0.tgz#681b023e549e286768ba6e1fc3699c3b3f039685"
-  integrity sha512-YvdtjVpy8w5z0wEnhX7d2E0oOOFh9wgdoMCIXgI3htVN8eTQ1bfN1SVK1fzFBBTbGgOBycDnu03ma8YQGvIpGg==
+slim-select@^4.8.0:
+  version "4.8.0"
+  resolved "https://registry.yarnpkg.com/slim-select/-/slim-select-4.8.0.tgz#548e46d773296cae80d45753cbae0e799555e61f"
+  integrity sha512-3E+kzx7f7EoNPeF7f8xVBE3anelM65BNXAJMniT6aMxtHu0/1cY7obeWEQV7qfJydrE96oYn7YX3/5FHDXznBw==
 
 "source-map-js@>=0.6.2 <2.0.0", source-map-js@^1.2.1, source-map-js@^1.3.0:
   version "1.3.0"
@@ -766,10 +766,10 @@ tapable@^2.3.3:
   resolved "https://registry.yarnpkg.com/tapable/-/tapable-2.3.4.tgz#c05c277006ccba52e04e1bbddff2e189ee48fca8"
   integrity sha512-NHFiWnAbMJxNNpBwiO7jJVGDuqMxT9/oV8v57RR+fgBQShkJil5inGD8/xWy0hjLyHQyX1tu27QANhlz3KBqCg==
 
-trix@^2.1.20:
-  version "2.1.20"
-  resolved "https://registry.yarnpkg.com/trix/-/trix-2.1.20.tgz#06d63dec50880be22e0331ea9273a3b93d3fd075"
-  integrity sha512-0eMlrJeXyyTYODf1ObkJDr0Rk1SXKDbjvGWos8SGblKylUhuQy5j3hF8is01tBBkAag5lHtMai2juwqL4DdaIQ==
+trix@^2.1.21:
+  version "2.1.21"
+  resolved "https://registry.yarnpkg.com/trix/-/trix-2.1.21.tgz#d74db336700d9d4d03ebf01f882f1ce8503b0952"
+  integrity sha512-o6HlcQh1xZJ/LRg5+afPvNbIleWhLA50XB+VpnD9IaBLHLABeA4880IUezxe4YZF47Vw52eWDS/fLP0MAMZ1ZA==
   dependencies:
     dompurify "^3.2.5"
 
