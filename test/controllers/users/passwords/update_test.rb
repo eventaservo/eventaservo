@@ -1,6 +1,9 @@
+# frozen_string_literal: true
+
 require "test_helper"
 
-class PasswordResetTest < ActionDispatch::IntegrationTest
+# Checks password reset error responses for Turbo requests.
+class Users::PasswordsController::UpdateTest < ActionDispatch::IntegrationTest
   test "submitting an invalid reset password token returns 422 and renders error messages" do
     put user_password_path,
       params: {
