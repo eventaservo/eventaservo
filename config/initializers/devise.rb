@@ -293,6 +293,12 @@ Devise.setup do |config|
   # so you need to do it manually. For the users scope, it would be:
   # config.omniauth_path_prefix = '/my_engine/users/auth'
 
+  # ==> Hotwire/Turbo configuration
+  # Return 422 on validation errors and 303 on redirects so Turbo Drive renders
+  # Devise form errors (such as expired/invalid password reset tokens).
+  config.responder.error_status = :unprocessable_content
+  config.responder.redirect_status = :see_other
+
   # ==> Turbolinks configuration
   # If your app is using Turbolinks, Turbolinks::Controller needs to be included to make redirection work correctly:
   #
