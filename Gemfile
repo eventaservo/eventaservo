@@ -12,7 +12,7 @@ gem "benchmark"
 gem "rails", "~> 8.1.4"
 # Use Puma as the app server
 gem "puma", "~> 8"
-gem "thruster", "~> 0.1.29"
+gem "thruster", "~> 0.1.30"
 gem "propshaft"
 
 # Use Uglifier as compressor for JavaScript assets
@@ -33,7 +33,7 @@ gem "omniauth-google-oauth2", "~> 1.2"
 gem "omniauth-rails_csrf_protection"
 
 gem "devise", "~> 5.0"
-gem "jwt", "~> 3.4"
+gem "jwt", "~> 3.6"
 gem "pg", "~> 1.7"
 gem "simple_token_authentication", github: "gonzalo-bulnes/simple_token_authentication", branch: "master"
 
@@ -51,17 +51,17 @@ gem "letter_opener_web", "~> 3"
 gem "rack-attack", "~> 6.2"
 gem "rack-cors", "~> 3.0", require: "rack/cors"
 
-gem "aws-sdk-s3", "~> 1.248"
+gem "aws-sdk-s3", "~> 1.251"
 gem "browser", "~> 6"
-gem "chartkick", "~> 5.0"
+gem "chartkick", "~> 5.3"
 gem "diffy", "~> 3.4"
 gem "geocoder", "~> 1.6"
 gem "maxminddb", "~> 0.1"
 gem "groupdate", "~> 6.4"
 gem "highcharts-rails", "~> 6.0"
 gem "image_processing", ">= 1.2"
-gem "pagy", "~> 43.8"
-gem "paper_trail", "~> 17.0"
+gem "pagy", "~> 43.9"
+gem "paper_trail", "~> 17.1"
 gem "paper_trail-association_tracking", "~> 2.2"
 gem "postmark-rails"
 gem "premailer-rails", "~> 1.11"
@@ -122,7 +122,7 @@ group :development, :test do
   gem "debug", ">= 1.0.0", require: false
   gem "dotenv-rails"
   gem "hotwire-spark"
-  gem "i18n-tasks", "~> 1.0"
+  gem "i18n-tasks", "~> 1.3"
   gem "rake"
 end
 
@@ -134,7 +134,7 @@ group :development do
   gem "annotaterb", require: false
   gem "better_errors"
   gem "binding_of_caller"
-  gem "herb", "~> 0.11"
+  gem "herb", "~> 0.12"
   gem "htmlbeautifier", "~> 1.4"
   gem "pry-rails", "~> 0.3.4"
   gem "seed_dump" # Por rekrei la seeds.db dosieron
